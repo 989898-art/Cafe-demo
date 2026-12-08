@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bean &amp; Leaf Cafe | Specialty Coffee, Tea, Sandwiches &amp; Homemade Cakes</title>
+<meta name="description" content="Bean & Leaf Cafe is a cozy spot for specialty coffee, tea, fresh sandwiches and homemade cakes.">
+<style>
+:root{
+  --cream:#faf6ef;
+  --paper:#f2ebdd;
+  --espresso:#2e2119;
+  --moss:#4f6b4a;
+  --moss-dark:#3b5237;
+  --caramel:#c07a3a;
+  --muted:#6d5f55;
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color:var(--espresso);
+  background:var(--cream);
+  line-height:1.65;
+  font-size:17px;
+}
+h1,h2,h3{
+  font-family:Georgia,"Times New Roman",serif;
+  font-weight:600;
+  line-height:1.2;
+  letter-spacing:-0.01em;
+}
+a{color:inherit}
+.container{width:100%;max-width:1060px;margin:0 auto;padding:0 22px}
+section{padding:72px 0}
+.eyebrow{
+  text-transform:uppercase;
+  letter-spacing:0.16em;
+  font-size:0.78rem;
+  font-weight:700;
+  color:var(--caramel);
+  margin-bottom:12px;
+  display:block;
+}
+h2{font-size:clamp(1.8rem,4.5vw,2.5rem);margin-bottom:16px}
+.lead{color:var(--muted);max-width:620px}
+
+/* Header */
+header{
+  background:var(--cream);
+  border-bottom:1px solid #e6dccb;
+  position:sticky;top:0;z-index:10;
+}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;max-width:1060px;margin:0 auto;flex-wrap:wrap;gap:8px}
+.logo{font-family:Georgia,serif;font-size:1.3rem;font-weight:700;text-decoration:none;color:var(--espresso)}
+.logo span{color:var(--caramel)}
+nav ul{list-style:none;display:flex;gap:22px;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:0.95rem;color:var(--muted);font-weight:500}
+nav a:hover{color:var(--moss)}
+
+/* Hero */
+.hero{
+  background:linear-gradient(135deg,var(--espresso) 0%,#4a3426 100%);
+  color:var(--cream);
+  padding:96px 0 104px;
+  position:relative;
+  overflow:hidden;
+}
+.hero::after{
+  content:"";
+  position:absolute;right:-120px;top:-120px;
+  width:380px;height:380px;border-radius:50%;
+  background:radial-gradient(circle,rgba(192,122,58,0.35),transparent 70%);
+}
+.hero .container{position:relative;z-index:1}
+.hero h1{font-size:clamp(2.4rem,7vw,4rem);max-width:700px;margin-bottom:20px}
+.hero p{font-size:1.15rem;max-width:560px;color:#e8dccb;margin-bottom:32px}
+.btn{
+  display:inline-block;
+  background:var(--caramel);
+  color:#fff;
+  padding:15px 30px;
+  border-radius:999px;
+  text-decoration:none;
+  font-weight:600;
+  transition:background .2s, transform .2s;
+}
+.btn:hover{background:#a96829;transform:translateY(-2px)}
+.btn.secondary{background:transparent;border:2px solid #e8dccb;margin-left:10px;padding:13px 28px}
+.btn.secondary:hover{background:rgba(255,255,255,0.1)}
+
+/* About */
+.about-grid{display:grid;gap:40px;grid-template-columns:1fr;align-items:center}
+.about-card{
+  background:var(--moss);
+  color:var(--cream);
+  padding:36px;
+  border-radius:var(--radius);
+}
+.about-card h3{font-size:1.4rem;margin-bottom:12px}
+.about-card p{color:#e3ebdf}
+
+/* Menu */
+.menu{background:var(--paper)}
+.cards{display:grid;gap:22px;grid-template-columns:1fr;margin-top:36px}
+.card{
+  background:var(--cream);
+  border-radius:var(--radius);
+  padding:30px;
+  border:1px solid #e6dccb;
+  border-top:4px solid var(--caramel);
+}
+.card:nth-child(even){border-top-color:var(--moss)}
+.card h3{font-size:1.3rem;margin-bottom:10px}
+.card p{color:var(--muted);font-size:0.98rem}
+.note{margin-top:28px;font-size:0.95rem;color:var(--muted);font-style:italic}
+
+/* Why */
+.why-grid{display:grid;gap:28px;grid-template-columns:1fr;margin-top:36px}
+.why-item .num{
+  font-family:Georgia,serif;
+  font-size:2rem;
+  color:var(--caramel);
+  display:block;
+  margin-bottom:6px;
+}
+.why-item h3{font-size:1.2rem;margin-bottom:8px}
+.why-item p{color:var(--muted);font-size:0.98rem}
+
+/* Contact */
+.contact{background:var(--espresso);color:var(--cream)}
+.contact .lead{color:#d9ccba}
+.contact-grid{display:grid;gap:22px;grid-template-columns:1fr;margin-top:36px}
+.contact-box{
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.12);
+  padding:26px;
+  border-radius:var(--radius);
+}
+.contact-box h3{font-size:1.1rem;color:var(--caramel);margin-bottom:8px}
+.contact-box p{color:#e8dccb}
+
+footer{background:#1f1611;color:#a99a89;text-align:center;padding:26px 22px;font-size:0.9rem}
+
+@media(min-width:720px){
+  .about-grid{grid-template-columns:1.2fr 1fr}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .why-grid{grid-template-columns:repeat(3,1fr)}
+  .contact-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:520px){
+  section{padding:56px 0}
+  .btn.secondary{margin-left:0;margin-top:12px}
+  .nav{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="#top">Bean <span>&amp;</span> Leaf</a>
+    <nav>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#why">Why Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="container">
+    <span class="eyebrow">Bean &amp; Leaf Cafe</span>
+    <h1>Good coffee, gentle mornings, and cake worth staying for.</h1>
+    <p>A cozy corner for specialty coffee, thoughtfully chosen teas, fresh sandwiches and cakes baked from scratch. Come in, settle down, and take your time.</p>
+    <a class="btn" href="#menu">See Our Menu</a>
+    <a class="btn secondary" href="#contact">Find Us</a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container about-grid">
+    <div>
+      <span class="eyebrow">Our Story</span>
+      <h2>A small cafe with a warm welcome</h2>
+      <p class="lead">Bean &amp; Leaf was created for people who love a really good cup, whether that means a carefully pulled espresso or a pot of fragrant tea. We keep things simple: quality ingredients, honest cooking and a relaxed room where you can catch up with a friend, get some work done, or just enjoy a quiet moment.</p>
+      <br>
+      <p class="lead">Our sandwiches are made fresh, and our cakes are baked at home-style standards, the kind you'd be proud to put on your own table.</p>
+    </div>
+    <div class="about-card">
+      <h3>Coffee lovers and tea lovers, equally welcome</h3>
+      <p>We give tea the same care as coffee, so nobody at the table has to compromise. Pair your favorite drink with a slice of something sweet and you're set.</p>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="container">
+    <span class="eyebrow">What We Serve</span>
+    <h2>Simple, satisfying, made with care</h2>
+    <p class="lead">A look at what you'll find at Bean &amp; Leaf. Ask our team about today's selection.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Specialty Coffee</h3>
+        <p>Espresso drinks, filter coffee and seasonal favorites, made with carefully sourced beans and prepared by people who care about the details.</p>
+      </div>
+      <div class="card">
+        <h3>Tea</h3>
+        <p>A thoughtful range of teas, from classic black and soothing herbal blends to fresh green and fragrant specialty leaves.</p>
+      </div>
+      <div class="card">
+        <h3>Sandwiches</h3>
+        <p>Freshly made sandwiches with quality fillings and good bread, ideal for a satisfying lunch or a quick bite between errands.</p>
+      </div>
+      <div class="card">
+        <h3>Homemade Cakes</h3>
+        <p>Cakes and sweet treats made from scratch. Perfect with a coffee, a pot of tea, or on their own as a well-earned reward.</p>
+      </div>
+    </div>
+    <p class="note">[ADD YOUR MENU ITEMS AND PRICES HERE]</p>
+  </div>
+</section>
+
+<section id="why">
+  <div class="container">
+    <span class="eyebrow">Why Choose Us</span>
+    <h2>The little things that make the difference</h2>
+    <div class="why-grid">
+      <div class="why-item">
+        <span class="num">01</span>
+        <h3>Craft in every cup</h3>
+        <p>Specialty coffee and quality teas, prepared with attention rather than rushed out the door.</p>
+      </div>
+      <div class="why-item">
+        <span class="num">02</span>
+        <h3>Baked and made fresh</h3>
+        <p>Homemade cakes and freshly assembled sandwiches, so everything tastes the way it should.</p>
+      </div>
+      <div class="why-item">
+        <span class="num">03</span>
+        <h3>A place to linger</h3>
+        <p>A cozy, clean and calm space that feels like a neighborhood living room, not a queue.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+    <span class="eyebrow">Visit Us</span>
+    <h2>Come say hello</h2>
+    <p class="lead">We'd love to see you. Find us using the details below.</p>
+    <div class="contact-grid">
+      <div class="contact-box">
+        <h3>Address</h3>
+        <p>[YOUR ADDRESS]</p>
+      </div>
+      <div class="contact-box">
+        <h3>Opening Hours</h3>
+        <p>[YOUR OPENING HOURS]</p>
+      </div>
+      <div class="contact-box">
+        <h3>Get in Touch</h3>
+        <p>Phone: [YOUR PHONE NUMBER]<br>Email: [YOUR EMAIL ADDRESS]</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  &copy; Bean &amp; Leaf Cafe. All rights reserved.
+</footer>
+
+</body>
+</html>
